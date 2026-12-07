@@ -44,7 +44,8 @@
     }
   },
   "overrides": {
-    "serialize-javascript": "^7.1.4"
+    "serialize-javascript": "^7.1.4",
+    "glob@<=14.0.5": "14.0.7"
   },
   "lint-staged": {
     "*.js": [
