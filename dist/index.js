@@ -69,9 +69,17 @@ async function build(sdk, params, config) {
       }),
     })
   );
-  const start = JSON.parse(
-    JSON.parse(Buffer.from(response.Payload).toString())
-  );
+  const payload = JSON.parse(Buffer.from(response.Payload).toString());
+  if (response.FunctionError) {
+    throw new Error(
+      `GDBP Lambda failed: ${payload.errorType}: ${payload.errorMessage}` +
+        (payload.errorType === "Sandbox.Timedout"
+          ? " (a CodeBuild build may still have been started)"
+          : "")
+    );
+  }
+  // The Lambda returns a JSON-encoded string, so the payload is parsed twice.
+  const start = JSON.parse(payload);
 
   await core.notice(`Built image tag: ${imageTag}`);
 
